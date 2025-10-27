@@ -21,7 +21,7 @@ Output format:
 x_ratio = ___
 y_ratio = ___
 
-6帧：
+6帧：（定位不准）
 ![first_frame_with_point](https://github.com/user-attachments/assets/7f6e6f15-a4ac-489d-8185-356254cec922)
 
 1. **观察**：这个旋转物体是一个带有时针、分针和秒针的时钟。旋转中心是时钟的中心（指针连接的金属轴）。时钟的指针（尤其是红色秒针）在转动，其中秒针由于运动迅速，其移动最为明显。
@@ -35,7 +35,7 @@ y_ratio = 0.250
 
 （注：精确值是根据时钟中心和秒针相对于12点的位置估算的，四舍五入到三位小数。）
 
-4帧：
+4帧：（定位不准，和6帧稍有不同，但变动不大）
 ![first_frame_with_point](https://github.com/user-attachments/assets/a8c3ebc2-0c69-4fbf-b1a6-0554d496dc00)
 
 1. **观察**：这个旋转物体是一个带有时针、分针和秒针的时钟。旋转中心是时钟的中心（指针连接的金属轴），位于钟面的中点处清晰可见。秒针（红色）由于转速快，旋转最为明显，其尖端是追踪旋转运动的最佳选择。
@@ -49,7 +49,7 @@ y_ratio = 0.250
 x_ratio = 0.509
 y_ratio = 0.250
 
-prompt：（让输出格式化一点）（以下prompt都与这个一致）
+prompt：（让输出格式化一点，也为了好提取去放到dino中）（以下prompt都与这个基本一致，除了一些微调）
 You are given 4 frames showing the same object rotating, sampled evenly from the entire sequence (not consecutive frames). 
 Your task is to identify a single point on the rotating object that best represents its rotational motion.
 
@@ -168,7 +168,7 @@ object_description = "体操运动员右脚的脚尖（在双杠上）"
 x_ratio = 0.580
 y_ratio = 0.420
 
-0319-03（理解错误，并非旋转外围，但确实是外围）
+0319-03（理解错误，并非旋转外围，但确实是边缘）
 ![first_frame_with_point](https://github.com/user-attachments/assets/2d77e72d-fba1-4a1d-8159-3bffa12b029e)
 
 包输出: # 推理步骤
@@ -368,7 +368,8 @@ object_description = "蓝色圆圈（带有‘e’）的中心"
 x_ratio = 0.500
 y_ratio = 0.250
 
-0273-00（依然是标注问题，和上面类似的情况）（在prompt加了确定坐标的思维链，分析中有跳跃导致错误，感觉ai有自己的想法，之前加入网格也是前面都是对的，突然下一句话又毫无逻辑地回到错误上）
+0273-00（依然是标注问题，和上面类似的情况）（在prompt加了确定坐标的思维链，分析中有跳跃导致错误，感觉ai有自己的想法，之前加入网格也是前面都是对的，突然下一句话又毫无逻辑地回到错误上）（想让他更关注局部信息，在提示加上了Ignore background motion and global camera movement; consider only the internal rotation of a visible object.但仍然是700和500未发生变化）
+）
 
 ![first_frame_with_point](https://github.com/user-attachments/assets/0117a020-e9a8-4e73-bf25-9b592357b07e)
 
